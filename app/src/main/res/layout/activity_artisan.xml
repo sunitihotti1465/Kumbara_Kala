@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_cream">
+
+    <!-- ══ COLLAPSING TOOLBAR (hero shrinks as you scroll) ══ -->
+    <!--
+        AppBarLayout + CollapsingToolbarLayout creates a "parallax hero"
+        effect: the dark artisan header is large at top, then collapses
+        into a normal toolbar as the user scrolls down through the story.
+        This is a premium UX pattern used in apps like Airbnb and Spotify.
+    -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="@color/clay_primary"
+            app:expandedTitleTextAppearance="@android:style/TextAppearance.Large"
+            app:expandedTitleMarginStart="80dp"
+            app:expandedTitleMarginBottom="16dp">
+
+            <!--
+                Hero background — deep dark terracotta gradient.
+                This is the large coloured area behind the artisan avatar.
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/artisan_hero_background"
+                app:layout_collapseMode="parallax">
+
+                <!-- Large avatar circle with artisan initials -->
+                <FrameLayout
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/artisan_avatar_background"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:id="@+id/tvHeroInitials"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:textColor="@color/clay_primary_dark"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        tools:text="RK"/>
+
+                </FrameLayout>
+
+                <!-- Artisan name — large serif in hero -->
+                <TextView
+                    android:id="@+id/tvHeroName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_on_primary"
+                    android:textSize="22sp"
+                    android:fontFamily="serif"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    tools:text="Ramaiah Kumbara"/>
+
+                <!-- Location pill -->
+                <TextView
+                    android:id="@+id/tvHeroLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#E8A87C"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:layout_marginTop="4dp"
+                    tools:text="📍 Dharwad, Karnataka"/>
+
+                <!-- Badges row: experience + speciality -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/tvHeroExperience"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_on_primary"
+                        android:background="@drawable/hero_badge_background"
+                        tools:text="35 yrs experience"/>
+
+                    <TextView
+                        android:id="@+id/tvHeroSpeciality"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_on_primary"
+                        android:background="@drawable/hero_badge_background"
+                        android:layout_marginStart="8dp"
+                        tools:text="Pots Specialist"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- The toolbar that appears when header is collapsed -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                android:background="@color/clay_primary">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_revert"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:tint="@color/text_on_primary"
+                    android:contentDescription="Go back"/>
+
+            </com.google.android.material.appbar.MaterialToolbar>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ══ SCROLLABLE CONTENT ══ -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+
+            <!-- ── HERITAGE STORY ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Heritage Story"
+                    android:textColor="@color/clay_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.06"/>
+
+                <View
+                    android:layout_width="32dp"
+                    android:layout_height="2dp"
+                    android:background="@color/clay_accent"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="12dp"/>
+
+                <!--
+                    The heritage story is the emotional core.
+                    Large line spacing + italic + serif makes it feel
+                    like a personal letter, not a product description.
+                -->
+                <TextView
+                    android:id="@+id/tvHeritageStory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:fontFamily="serif"
+                    android:textStyle="italic"
+                    android:lineSpacingExtra="7dp"
+                    tools:text="My grandfather taught me to feel the earth with my hands..."/>
+
+            </LinearLayout>
+
+            <!-- ── AWARDS STRIP (shown only if artisan has awards) ── -->
+            <LinearLayout
+                android:id="@+id/layoutAwards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/surface_sand"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏆"
+                    android:textSize="20sp"/>
+
+                <TextView
+                    android:id="@+id/tvAwards"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/clay_primary_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:paddingStart="10dp"
+                    android:lineSpacingExtra="3dp"
+                    tools:text="Karnataka Rajyotsava Handicraft Award 2019"/>
+
+            </LinearLayout>
+
+            <!-- ── PRODUCTS BY THIS ARTISAN ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏺  Products by this Artisan"
+                    android:textColor="@color/clay_primary_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:layout_marginBottom="10dp"/>
+
+                <!--
+                    Horizontal RecyclerView shows mini product cards.
+                    This creates cross-promotion — viewing one artisan
+                    naturally leads to browsing all their work.
+                -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvArtisanProducts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    tools:listitem="@layout/item_artisan_product"/>
+
+            </LinearLayout>
+
+            <!-- ── CONTACT SECTION ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingTop="20dp">
+
+                <!-- Call button — green like WhatsApp/phone -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCallArtisan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📞  Call Artisan"
+                    android:textSize="15sp"
+                    android:textColor="@color/surface_white"
+                    android:padding="14dp"
+                    app:backgroundTint="#25D366"
+                    app:cornerRadius="12dp"/>
+
+                <!-- Phone number displayed below the button -->
+                <TextView
+                    android:id="@+id/tvPhoneNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/text_hint"
+                    android:textSize="12sp"
+                    android:layout_marginTop="6dp"
+                    tools:text="+91 94481 23456"/>
+
+                <!-- WhatsApp message button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnWhatsAppArtisan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="💬  Message on WhatsApp"
+                    android:textSize="15sp"
+                    android:textColor="@color/surface_white"
+                    android:padding="14dp"
+                    android:layout_marginTop="10dp"
+                    app:backgroundTint="@color/clay_primary"
+                    app:cornerRadius="12dp"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+            </LinearLayout>
+
+            <!-- ── MISSION FOOTER ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/clay_primary_dark"
+                android:padding="20dp"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏺 Kumbara-Kala"
+                    android:textColor="@color/text_on_primary"
+                    android:textSize="16sp"
+                    android:fontFamily="serif"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Reviving Clay · Reconnecting Roots"
+                    android:textColor="#E8A87C"
+                    android:textSize="11sp"
+                    android:layout_marginTop="4dp"
+                    android:letterSpacing="0.04"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

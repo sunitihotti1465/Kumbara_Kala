@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A simple clay pot silhouette as a vector drawable.
+    Vector drawables scale perfectly to any size without blurring.
+    WHY vector? A PNG at wrong size looks blurry. Vectors are math —
+    they're always perfect at any resolution.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Background circle — warm cream -->
+    <path
+        android:fillColor="#FAF0DC"
+        android:pathData="M100,100m-95,0a95,95 0,1 1,190 0a95,95 0,1 1,-190 0" />
+
+    <!-- Simple pot shape in terracotta -->
+    <path
+        android:fillColor="#8B4513"
+        android:pathData="M70,130 Q65,80 80,65 Q100,55 120,65 Q135,80 130,130 Q115,145 100,145 Q85,145 70,130Z" />
+
+    <!-- Pot neck -->
+    <path
+        android:fillColor="#A0522D"
+        android:pathData="M85,65 Q100,58 115,65 L118,72 Q100,66 82,72Z" />
+
+    <!-- Pot rim -->
+    <path
+        android:fillColor="#D4873A"
+        android:pathData="M82,72 Q100,67 118,72 Q118,76 100,76 Q82,76 82,72Z" />
+
+    <!-- Shine/highlight on pot -->
+    <path
+        android:fillColor="#E8A87C"
+        android:fillAlpha="0.4"
+        android:pathData="M85,85 Q88,80 92,83 Q95,95 88,105 Q84,100 85,85Z" />
+
+</vector>

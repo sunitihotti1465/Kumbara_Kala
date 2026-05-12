@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A vertical gradient from transparent (top) to dark brown (bottom).
+    Overlaid on the hero image so white text is always readable.
+    startColor="transparent" means no tint at top.
+    endColor="88" prefix = 53% opacity dark brown at bottom.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#00000000"
+        android:endColor="#CC2C1810"/>
+</shape>

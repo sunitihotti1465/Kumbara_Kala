@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_cream">
+
+    <!-- ═══════════════════════════════════
+         TOOLBAR
+         ═══════════════════════════════════ -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/clay_primary"
+        app:elevation="4dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/clay_primary">
+
+            <!--
+                We build the toolbar content manually with a LinearLayout
+                so we can show: [back arrow] [category emoji + name] [count badge]
+                all in one row with full control over spacing.
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingEnd="16dp">
+
+                <!-- Back button — navigateUp() pops this Activity off the stack -->
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_revert"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:tint="@color/text_on_primary"
+                    android:contentDescription="Go back"/>
+
+                <!--
+                    Category name + subtitle stacked vertically.
+                    layout_weight="1" makes this stretch to fill remaining space.
+                -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="4dp">
+
+                    <TextView
+                        android:id="@+id/tvCategoryTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_on_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif"
+                        tools:text="🏺 Pots"/>
+
+                    <TextView
+                        android:id="@+id/tvProductCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#E8A87C"
+                        android:textSize="11sp"
+                        tools:text="3 products"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ═══════════════════════════════════
+         MAIN CONTENT (below toolbar)
+         ═══════════════════════════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- ───────────────────────────────
+             FILTER CHIPS HEADER ROW
+             ─────────────────────────────── -->
+        <!--
+            HorizontalScrollView lets the chips scroll left-right
+            when they don't all fit on screen.
+            WHY not ChipGroup? ChipGroup wraps chips onto multiple lines —
+            that would push the product grid down. One scrollable row
+            looks cleaner.
+        -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface_card"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:scrollbars="none">
+
+            <!--
+                The LinearLayout INSIDE HorizontalScrollView holds all chips.
+                It must use wrap_content width — if it used match_parent,
+                HorizontalScrollView would have nothing to scroll.
+            -->
+            <LinearLayout
+                android:id="@+id/chipContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:gravity="center_vertical">
+
+                <!--
+                    We'll create and add chips programmatically in Kotlin
+                    because the number of categories may vary.
+                    This empty LinearLayout is the container they get added to.
+                -->
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Thin divider line below chips -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/clay_accent_light"/>
+
+        <!-- ───────────────────────────────
+             EMPTY STATE (shown when no products match filter)
+             ─────────────────────────────── -->
+        <!--
+            Visibility="gone" means this is INVISIBLE and takes NO space.
+            We switch it to "visible" in Kotlin when the product list is empty.
+            Visibility="gone" ≠ invisible — "invisible" hides but keeps space.
+        -->
+        <LinearLayout
+            android:id="@+id/layoutEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="48dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏺"
+                android:textSize="48sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No products in this category yet"
+                android:textColor="@color/text_hint"
+                android:textSize="14sp"
+                android:layout_marginTop="12dp"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+        <!-- ───────────────────────────────
+             PRODUCT GRID RecyclerView
+             ─────────────────────────────── -->
+        <!--
+            This RecyclerView will use GridLayoutManager with spanCount=2
+            set in Kotlin. That creates a 2-column grid automatically.
+
+            WHY not hardcode spanCount in XML?
+            We could add app:layoutManager and app:spanCount in XML,
+            but setting it in Kotlin gives us more control —
+            for example, we could change columns based on screen width.
+        -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvProducts"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="8dp"
+            android:clipToPadding="false"
+            tools:listitem="@layout/item_product"/>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

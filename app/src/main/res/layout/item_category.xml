@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    This is the card for ONE category (e.g. "Pots").
+    RecyclerView will create 4 copies of this — one per category.
+
+    WHY MaterialCardView as root?
+    MaterialCardView gives us elevation (shadow), corner radius, and
+    the ripple click effect (foreground="?selectableItemBackground")
+    built in. We just configure it with attributes.
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardCategory"
+    android:layout_width="100dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/surface_sand"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/clay_accent_light"
+    app:strokeWidth="1.5dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <!--
+        Everything inside the card is a vertical LinearLayout.
+        gravity="center" centers all children horizontally.
+        padding="12dp" gives breathing room inside the card.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="12dp">
+
+        <!--
+            The category emoji — large and central.
+            WHY TextView for emoji? Emojis are Unicode characters.
+            A TextView renders them beautifully without needing any image.
+        -->
+        <TextView
+            android:id="@+id/tvCategoryEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="32sp"
+            android:text="🏺"
+            tools:ignore="HardcodedText"/>
+
+        <!-- Category name — bold, small -->
+        <TextView
+            android:id="@+id/tvCategoryName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="@color/clay_primary_dark"
+            android:textStyle="bold"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Pots"
+            tools:ignore="HardcodedText"/>
+
+        <!-- Short description — lighter text, very small -->
+        <TextView
+            android:id="@+id/tvCategoryDescription"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="10sp"
+            android:textColor="@color/text_hint"
+            android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:text="Water · Curd"
+            tools:ignore="HardcodedText"/>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

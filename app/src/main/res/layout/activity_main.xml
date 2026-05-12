@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    CoordinatorLayout is the root for screens with a toolbar.
+    WHY CoordinatorLayout? It lets views "coordinate" with each other —
+    for example, the toolbar can collapse when the user scrolls down.
+    Even if we don't use that feature now, it's good practice.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_cream">
+
+    <!--
+        AppBarLayout + MaterialToolbar gives us the clay-colored top bar.
+        WHY AppBarLayout? It's the Material Design container specifically
+        designed to hold toolbars. It handles elevation and scroll behavior.
+    -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/clay_primary"
+        app:elevation="0dp">
+
+        <!--
+            MaterialToolbar is the top bar of the screen.
+            We set NoActionBar in our theme (Phase 1), so we
+            manually add this toolbar and control it in Kotlin.
+            android:minHeight="?attr/actionBarSize" = standard toolbar height
+        -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            android:paddingBottom="12dp"
+            android:background="@color/clay_primary">
+
+            <!--
+                We use a LinearLayout INSIDE the toolbar so we can stack
+                the title and subtitle vertically, centered.
+                The toolbar itself only supports a single title line natively.
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginTop="8dp">
+
+                <!-- App name in large serif font — elegant and traditional -->
+                <TextView
+                    android:id="@+id/tvAppTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_on_primary"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"
+                    android:letterSpacing="0.05"/>
+
+                <!-- Tagline in smaller text below the title -->
+                <TextView
+                    android:id="@+id/tvAppTagline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_tagline"
+                    android:textColor="#E8A87C"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.08"
+                    android:textAllCaps="true"
+                    android:layout_marginTop="2dp"/>
+
+            </LinearLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!--
+        NestedScrollView holds ALL the scrollable content below the toolbar.
+        WHY NestedScrollView and not ScrollView?
+        NestedScrollView works correctly with RecyclerView children.
+        Regular ScrollView breaks RecyclerView height calculation.
+
+        app:layout_behavior = "scrolling" tells the toolbar
+        that this view scrolls, so they can coordinate.
+    -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:fillViewport="true">
+
+        <!--
+            A single vertical LinearLayout holds all sections top to bottom.
+            paddingBottom="24dp" prevents the last item from touching the screen edge.
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- ═══════════════════════════════════════
+                 HERO BANNER — the warm welcome strip
+                 ═══════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/heroBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/clay_primary_light"
+                android:paddingTop="20dp"
+                android:paddingBottom="20dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Karnataka\'s Living Clay Tradition"
+                    android:textColor="@color/text_on_primary"
+                    android:textSize="16sp"
+                    android:fontFamily="serif"
+                    android:textStyle="italic"
+                    android:gravity="center"/>
+
+                <View
+                    android:layout_width="40dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="#E8A87C"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Explore handcrafted clay products\nfrom master potters across Karnataka"
+                    android:textColor="#FAD4B0"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"/>
+
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════
+                 CATEGORIES SECTION
+                 ═══════════════════════════════════════ -->
+
+            <!-- Section header row: title on left, "See all" on right -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="8dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/home_categories_title"
+                    android:textColor="@color/clay_primary_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"/>
+
+            </LinearLayout>
+
+            <!--
+                THE CATEGORY RecyclerView
+                WHY horizontal orientation?
+                Categories scroll left-right like a shelf — more natural
+                for 4 items than a tall vertical list.
+
+                WHY wrap_content height?
+                We let the item card determine how tall this row is.
+
+                nestedScrollingEnabled="false" is CRITICAL here.
+                Without it, the RecyclerView tries to handle its own
+                scrolling, conflicting with the outer NestedScrollView.
+                Setting false makes NestedScrollView handle ALL scrolling.
+            -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCategories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_category"/>
+
+            <!-- ═══════════════════════════════════════
+                 FEATURED PRODUCTS SECTION
+                 ═══════════════════════════════════════ -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/home_featured_title"
+                    android:textColor="@color/clay_primary_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"/>
+
+            </LinearLayout>
+
+            <!--
+                THE FEATURED PRODUCTS RecyclerView
+                Also horizontal — products scroll left-right.
+                Same nestedScrollingEnabled="false" rule applies.
+            -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFeatured"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_featured"/>
+
+            <!-- ═══════════════════════════════════════
+                 ARTISAN SPOTLIGHT BANNER
+                 ═══════════════════════════════════════ -->
+
+            <!--
+                A tappable banner at the bottom that opens the
+                artisan profile section. Gives the home screen a
+                "human" emotional quality.
+            -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardArtisanSpotlight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="@color/clay_primary_dark"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <!-- Avatar circle with initials -->
+                    <FrameLayout
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="@drawable/circle_background">
+
+                        <TextView
+                            android:id="@+id/tvArtisanInitials"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="RK"
+                            android:textColor="@color/clay_primary_dark"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:gravity="center"/>
+
+                    </FrameLayout>
+
+                    <!-- Artisan name and village -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="14dp">
+
+                        <TextView
+                            android:id="@+id/tvArtisanSpotlightName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Meet the Maker"
+                            android:textColor="@color/text_on_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/tvArtisanSpotlightSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tap to explore artisan stories"
+                            android:textColor="#E8A87C"
+                            android:textSize="12sp"
+                            android:layout_marginTop="2dp"/>
+
+                    </LinearLayout>
+
+                    <!-- Arrow icon -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="→"
+                        android:textColor="#E8A87C"
+                        android:textSize="20sp"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════════════════════════════════
+                 MISSION STRIP
+                 ═══════════════════════════════════════ -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/surface_sand"
+                android:layout_marginTop="20dp"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌿 Why Clay?"
+                    android:textColor="@color/clay_primary_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="serif"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Clay products have sustained Indian families for centuries. Naturally cooling, pH-balancing, and 100% biodegradable — they are better for your health and the planet."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginTop="8dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,57 @@
+<resources>
+
+    <!-- ===== APP IDENTITY ===== -->
+    <string name="app_name">Kumbara-Kala</string>
+    <string name="app_tagline">Reviving Clay, Reconnecting Roots</string>
+    <string name="app_subtitle">Karnataka\'s Traditional Pottery</string>
+
+    <!-- ===== HOME SCREEN ===== -->
+    <string name="home_welcome">Welcome to Kumbara-Kala</string>
+    <string name="home_categories_title">Explore Categories</string>
+    <string name="home_featured_title">Featured Products</string>
+    <string name="home_artisan_section_title">Meet the Makers</string>
+
+    <!-- ===== CATEGORY NAMES ===== -->
+    <string name="category_pots">Pots</string>
+    <string name="category_lamps">Lamps</string>
+    <string name="category_utensils">Clay Utensils</string>
+    <string name="category_decorative">Decorative Items</string>
+    <string name="category_all">All Products</string>
+
+    <!-- ===== PRODUCT DETAIL SCREEN ===== -->
+    <string name="detail_health_benefits_title">Health Benefits</string>
+    <string name="detail_eco_benefits_title">Eco-Friendly Benefits</string>
+    <string name="detail_generate_card_button">Generate Story Card</string>
+    <string name="detail_share_whatsapp_button">Share on WhatsApp</string>
+    <string name="detail_by_artisan">By Artisan:</string>
+    <string name="detail_contact">Contact:</string>
+
+    <!-- ===== STORY CARD ===== -->
+    <string name="card_generating">Generating your story card…</string>
+    <string name="card_ready">Your story card is ready!</string>
+    <string name="card_share_text">Check out this beautiful clay product from Kumbara-Kala!</string>
+    <string name="card_footer_text">Made with love • Kumbara-Kala</string>
+
+    <!-- ===== ARTISAN PROFILE ===== -->
+    <string name="artisan_section_title">Meet the Maker</string>
+    <string name="artisan_heritage_label">Heritage Story</string>
+    <string name="artisan_village_label">Village</string>
+    <string name="artisan_experience_label">Years of Experience</string>
+    <string name="artisan_call_button">Call Artisan</string>
+
+    <!-- ===== ABOUT / MISSION ===== -->
+    <string name="about_mission_title">Our Mission</string>
+    <string name="about_mission_body">Clay products have sustained Indian families for centuries.
+        They are naturally cooling, pH-balancing, and 100% biodegradable.
+        We help traditional potters share their story with the modern world.</string>
+
+    <!-- ===== ERRORS AND EMPTY STATES ===== -->
+    <string name="error_no_products">No products found in this category.</string>
+    <string name="error_card_failed">Could not generate card. Please try again.</string>
+    <string name="error_share_failed">Sharing failed. Please try again.</string>
+    <string name="error_no_whatsapp">WhatsApp is not installed on this device.</string>
+
+    <!-- ===== PERMISSIONS ===== -->
+    <string name="permission_storage_rationale">Storage permission is needed to save your story card.</string>
+
+</resources>

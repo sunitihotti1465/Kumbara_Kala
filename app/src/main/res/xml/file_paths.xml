@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+
+    <!--
+        <cache-path> tells FileProvider: "you are allowed to share
+        files from the app's cache directory."
+
+        On a real device, cacheDir resolves to something like:
+        /data/data/com.kumbara.kala/cache/
+
+        name="shared_images" is the ALIAS — the virtual name used
+        in the content:// URI. It hides the real filesystem path.
+        So the URI looks like:
+        content://com.kumbara.kala.fileprovider/shared_images/story_card.png
+        instead of:
+        /data/data/com.kumbara.kala/cache/shared_images/story_card.png
+
+        WHY hide the real path? Security — the receiving app (WhatsApp)
+        doesn't need to know where on your filesystem the file lives.
+        It only needs the content:// URI to read it.
+
+        path="shared_images/" means only files INSIDE the
+        cache/shared_images/ subfolder can be shared.
+        Using path="." would allow sharing ANY file in cacheDir —
+        too permissive. Always be as specific as possible.
+    -->
+    <cache-path
+        name="shared_images"
+        path="shared_images/" />
+
+    <!--
+        WHY also include external-cache-path?
+        Some Android versions or OEM variants route cache differently.
+        Including both ensures maximum device compatibility.
+        external-cache-path maps to context.externalCacheDir.
+    -->
+    <external-cache-path
+        name="shared_images_external"
+        path="shared_images/" />
+
+</paths>

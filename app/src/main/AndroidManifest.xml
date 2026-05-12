@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        ══════════════════════════════════════════════
+        PERMISSIONS
+        ══════════════════════════════════════════════
+    -->
+
+    <!--
+        READ_EXTERNAL_STORAGE — needed on Android 6–12 (API 23–32)
+        to read images from shared storage.
+
+        maxSdkVersion="32" means this permission is NOT requested
+        on Android 13+ (API 33+). On Android 13, READ_MEDIA_IMAGES
+        replaces it (declared below).
+
+        WHY scope permissions by SDK version?
+        Requesting unnecessary permissions makes users suspicious
+        and can cause app rejection on the Play Store.
+        Always request the MINIMUM permissions needed.
+    -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!--
+        READ_MEDIA_IMAGES — the replacement for READ_EXTERNAL_STORAGE
+        on Android 13+ (API 33+).
+        It's more specific: only grants access to image files,
+        not all media files. Better privacy for users.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!--
+        WRITE_EXTERNAL_STORAGE — needed ONLY on Android 9 and below (API 28-)
+        to write files to shared storage.
+
+        On Android 10+ (API 29+), apps have "scoped storage" — they can
+        write to their own app-specific directories WITHOUT this permission.
+        Since we write to cacheDir (app-private), we don't need this
+        permission on modern Android at all.
+
+        maxSdkVersion="28" ensures this is only requested on old devices.
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!--
+        INTERNET — needed if you ever load images from URLs via Glide.
+        Our current app uses only local drawables, but including this
+        now prevents a crash if you later add remote images.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        ══════════════════════════════════════════════
+        QUERIES (Android 11+ Package Visibility)
+        ══════════════════════════════════════════════
+
+        WHY <queries>?
+        Android 11 (API 30) introduced "Package Visibility" restrictions.
+        Apps can no longer freely query which other apps are installed.
+        If we try to launch WhatsApp without declaring it here,
+        Android returns "app not found" even if WhatsApp IS installed.
+
+        <queries> tells Android: "My app needs to know if WhatsApp
+        is installed so it can offer direct sharing."
+        Android then grants visibility to that specific package.
+    -->
+    <queries>
+        <!--
+            WhatsApp's official package name.
+            This allows: packageManager.resolveActivity() to find it,
+            and intent.setPackage("com.whatsapp") to launch it directly.
+        -->
+        <package android:name="com.whatsapp" />
+
+        <!--
+            WhatsApp Business has a different package name.
+            Include both so sharing works with either version.
+        -->
+        <package android:name="com.whatsapp.w4b" />
+
+        <!--
+            This intent query tells Android our app will launch
+            ACTION_SEND intents with image/* MIME type.
+            Required for the generic share chooser to populate
+            with image-capable apps (not just WhatsApp).
+        -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
+
+    <!--
+        ══════════════════════════════════════════════
+        APPLICATION
+        ══════════════════════════════════════════════
+    -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KumbaraKala">
+
+        <!-- ── ACTIVITIES ── -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activities.CatalogActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".activities.ProductDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".activities.CatalogActivity" />
+
+        <!--
+            ArtisanActivity — will be created in Phase 7.
+            Declare it here now so the Manifest is ready.
+        -->
+        <activity
+            android:name=".activities.ArtisanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- ── FILE PROVIDER ── -->
+
+        <!--
+            FileProvider is a special ContentProvider subclass
+            from the AndroidX library. We don't write any code for it —
+            we just configure it here and in file_paths.xml.
+
+            android:name — always this exact class from AndroidX
+            android:authorities — a unique string identifying THIS provider.
+                ${applicationId} = our package name = "com.kumbara.kala"
+                So the full authority = "com.kumbara.kala.fileprovider"
+                This string appears in all content:// URIs we generate.
+                It MUST match what we pass to FileProvider.getUriForFile()
+                in our Kotlin code (we'll use BuildConfig.APPLICATION_ID).
+
+            android:exported="false" — CRITICAL security setting.
+                false = no other app can directly query our FileProvider.
+                Only apps we explicitly grant URI permissions to can use it.
+                NEVER set this to true for FileProvider.
+
+            android:grantUriPermissions="true" — allows us to grant
+                temporary read/write permissions to specific URIs
+                to other apps via FLAG_GRANT_READ_URI_PERMISSION.
+                Without this, the FLAG_GRANT_ flags on our Intent are ignored.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <!--
+                meta-data links this FileProvider to file_paths.xml.
+                android:resource="@xml/file_paths" points to the file
+                we configured in Step 1 above.
+                Without this meta-data, FileProvider doesn't know
+                which folders it's allowed to serve files from.
+            -->
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+
+        </provider>
+
+    </application>
+
+</manifest>

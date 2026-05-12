@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Current Activity exits to the left when a new one opens.
+    Paired with slide_in_right — used together they create the
+    standard Android "push forward" navigation feeling.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/accelerate_interpolator">
+
+    <translate
+        android:fromXDelta="0"
+        android:toXDelta="-40%p"
+        android:duration="300"/>
+
+    <alpha
+        android:fromAlpha="1.0"
+        android:toAlpha="0.6"
+        android:duration="300"/>
+
+</set>

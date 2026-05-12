@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clay_primary">#B76E45</color>
+    <color name="clay_primary_dark">#8C4A2F</color>
+    <color name="clay_primary_light">#D48C6A</color>
+    <color name="clay_accent">#D9A066</color>
+    <color name="clay_accent_light">#EBDCCB</color>
+
+    <color name="surface_cream">#FDF5E6</color>
+    <color name="surface_card">#FFF9F5</color>
+    <color name="surface_sand">#F9F1E7</color>
+    <color name="surface_white">#FFFFFF</color>
+
+    <color name="health_orange">#F2994A</color>
+    <color name="eco_green">#27AE60</color>
+
+    <color name="text_primary">#333333</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_hint">#999999</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>

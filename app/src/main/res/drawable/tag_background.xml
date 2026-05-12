@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    WHY a shape drawable?
+    Instead of using a bitmap image for the tag background,
+    we describe a shape in XML. It's resolution-independent
+    (looks sharp on every screen size) and tiny in file size.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Filled with the eco-green color defined in colors.xml -->
+    <solid android:color="@color/eco_green" />
+
+    <!--
+        corners radius="20dp" makes this a pill/capsule shape.
+        The radius is large enough that it curves the full height
+        of the tag into a rounded pill.
+    -->
+    <corners android:radius="20dp" />
+
+    <!-- Small padding so text doesn't touch the edges -->
+    <padding
+        android:left="12dp"
+        android:right="12dp"
+        android:top="6dp"
+        android:bottom="6dp" />
+
+</shape>

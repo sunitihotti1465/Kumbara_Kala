@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        WHY a selector?
+        A selector lets you define different appearances for different
+        button states: normal, pressed, disabled.
+        The user gets visual feedback when they tap the button.
+    -->
+
+    <!-- Pressed state — darker brown when finger is down -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/clay_primary_dark" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- Normal state — standard terracotta -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/clay_primary" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+</selector>

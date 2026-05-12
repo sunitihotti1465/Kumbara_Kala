@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Activity enters from the right side.
+    Used when opening a new screen (forward navigation).
+    duration="300" = 300 milliseconds — fast enough to feel snappy,
+    slow enough to see the motion.
+    interpolator=decelerate means the slide starts fast and slows
+    to a stop — feels natural like a physical object settling.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/decelerate_interpolator">
+
+    <translate
+        android:fromXDelta="100%p"
+        android:toXDelta="0"
+        android:duration="300"/>
+
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:duration="300"/>
+
+</set>

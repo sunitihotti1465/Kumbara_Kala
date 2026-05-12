@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Card for ONE featured product in the horizontal strip.
+    Width is fixed at 140dp so cards peek from the right edge,
+    hinting to the user that there are more to scroll.
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardFeatured"
+    android:layout_width="140dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/surface_card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
+    app:strokeColor="@color/clay_accent_light"
+    app:strokeWidth="1dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!--
+            Product image container.
+            WHY a FrameLayout wrapper?
+            We want the image to fill the top portion of the card at a
+            fixed height (100dp). FrameLayout lets the ImageView
+            fill it precisely with scaleType="centerCrop".
+        -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:background="@color/surface_sand">
+
+            <!--
+                The product image.
+                scaleType="centerCrop" = fills the space, cropping sides if needed.
+                This keeps all images the same visual size regardless of
+                their actual dimensions.
+                We load the real image here using Glide in the adapter.
+            -->
+            <ImageView
+                android:id="@+id/ivFeaturedProduct"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:contentDescription="Product image"
+                tools:src="@drawable/product_placeholder"/>
+
+            <!--
+                Featured badge overlay — a small "★ Featured" chip
+                shown in the top-right corner of the image.
+            -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="6dp"
+                android:text="★ Featured"
+                android:textSize="9sp"
+                android:textColor="@color/text_on_primary"
+                android:background="@drawable/tag_background"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"/>
+
+        </FrameLayout>
+
+        <!-- Text info below the image -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <!-- Product name -->
+            <TextView
+                android:id="@+id/tvFeaturedName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:lineSpacingExtra="2dp"
+                android:text="Clay Curd Pot"
+                tools:ignore="HardcodedText"/>
+
+            <!-- Price -->
+            <TextView
+                android:id="@+id/tvFeaturedPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/clay_primary"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:text="₹350"
+                tools:ignore="HardcodedText"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
